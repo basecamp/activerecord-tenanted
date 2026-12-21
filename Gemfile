@@ -25,7 +25,9 @@ group :rubocop do
 end
 
 # dependencies needed by the test/smarty integration tests
-gem "capybara"
+# Chrome 158+ rejects the "*" origin that capybara 3.40.0 passes to Storage.clearDataForOrigin in
+# reset!. Use the upstream fix until a release carries it: https://github.com/teamcapybara/capybara/pull/2868
+gem "capybara", github: "teamcapybara/capybara", ref: "2171fc39b83c8711bd7d9db84785e729f4c5f466"
 gem "importmap-rails"
 gem "jbuilder"
 gem "propshaft"

@@ -3,7 +3,7 @@
 source "https://rubygems.org"
 
 gem "rails", github: "rails/rails", branch: "main"
-gem "capybara"
+gem "capybara", github: "teamcapybara/capybara", ref: "2171fc39b83c8711bd7d9db84785e729f4c5f466"
 gem "importmap-rails"
 gem "jbuilder"
 gem "propshaft"
