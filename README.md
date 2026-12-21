@@ -6,7 +6,7 @@ Enable a Rails application to host multiple isolated tenants.
 > Only the sqlite3 database adapter is fully supported right now. If you have a use case for tenanting one of the other databases supported by Rails, please reach out to the maintainers!
 
 > [!WARNING]
-> Store tenant databases on a case-sensitive filesystem. Tenant names are case-sensitive, but a case-insensitive filesystem resolves `Acme` and `acme` to the same database file, so one tenant can read and write the other's data. See [Tenant names and filesystems](GUIDE.md#131-tenant-names-and-filesystems) for the unsupported filesystems.
+> Store tenant databases and Active Storage files on a case-sensitive filesystem. Tenant names are case-sensitive, but a case-insensitive filesystem resolves `Acme` and `acme` to the same file, so one tenant can read and write the other's data. See [Tenant names and filesystems](GUIDE.md#131-tenant-names-and-filesystems) for the unsupported filesystems.
 
 ## Summary
 
