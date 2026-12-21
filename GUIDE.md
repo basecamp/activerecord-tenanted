@@ -115,6 +115,20 @@ User.find(1)                       # raises ActiveRecord::Tenanted::NoTenantErro
 ```
 
 
+#### 1.3.1 Tenant names and filesystems
+
+Tenant names are case-sensitive: `Acme` and `acme` are two tenants. The SQLite adapter and the Active Storage disk service use the tenant name as part of a file path, and rely on the filesystem to keep the two paths apart. A case-insensitive filesystem resolves both names to the same file, so one tenant reads and writes the other's database and files.
+
+Active Record Tenanted does not support storing tenant data on a case-insensitive filesystem, including:
+
+- APFS and HFS+ volumes formatted case-insensitive, which is the macOS default
+- NTFS, as Windows configures it by default
+- FAT and exFAT
+- ext4, F2FS or tmpfs directories with case folding enabled (`chattr +F`)
+- SMB/CIFS shares, and container bind mounts from a macOS or Windows host
+
+Linux filesystems such as ext4 and XFS are case-sensitive by default. Developing on a case-insensitive filesystem is fine as long as no two tenant names differ only in case.
+
 ### 1.4 Prior Art
 
 Released in 2008, the [`acts_as_tenant`](https://github.com/ErwinM/acts_as_tenant) gem allows an application to isolate tenant data that is commingled in a single database. It relies on Active Record associations and applies tenant constraints using scopes, and offers middleware tenant resolution. It provides very limited integration with the rest of the Rails framework.
