@@ -43,7 +43,7 @@ describe ActiveRecord::Tenanted::TenantSelector do
 
       test "raises TenantDoesNotExistError" do
         # Note that in production, this exception is handled by the ShowExceptions middleware, which
-        # will raise a 404. That behavior is covered by integration tests.
+        # will raise a 421 "Misdirected Request". That behavior is covered by integration tests.
         selector = ActiveRecord::Tenanted::TenantSelector.new(fake_app)
 
         assert_raises(ActiveRecord::Tenanted::TenantDoesNotExistError) { selector.call(fake_env) }
