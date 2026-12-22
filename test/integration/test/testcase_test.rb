@@ -46,7 +46,7 @@ class TestActionDispatchIntegrationTest < ActionDispatch::IntegrationTest
 
     get notes_url
 
-    assert_response :not_found
+    assert_response :misdirected_request
   end
 
   test "middleware: creating a new tenant and requesting that domain" do

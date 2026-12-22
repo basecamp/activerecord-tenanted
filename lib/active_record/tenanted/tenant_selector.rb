@@ -13,7 +13,7 @@ module ActiveRecord
     # If a tenant is resolved and the tenant exists, the application will be locked to that
     # tenant's database for the duration of the request.
     #
-    # If a tenant is resolved, but the tenant does not exist, a 404 response will be returned.
+    # If a tenant is resolved, but the tenant does not exist, a 421 response will be returned.
     #
     class TenantSelector
       attr_reader :app
