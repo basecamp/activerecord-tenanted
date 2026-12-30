@@ -3,7 +3,11 @@ set -euo pipefail
 
 bundle install
 
-for tool in actionlint shellcheck zizmor; do
+if command -v mise &> /dev/null; then
+  mise install gitleaks
+fi
+
+for tool in actionlint gitleaks shellcheck zizmor; do
   if ! command -v "$tool" &> /dev/null; then
     if command -v brew &> /dev/null; then
       brew install "$tool"
