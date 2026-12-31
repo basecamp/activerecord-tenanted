@@ -6,6 +6,7 @@ require "active_support/continuous_integration"
 ActiveSupport::ContinuousIntegration.run do
   step "Lint GitHub Actions workflows", "actionlint"
   step "Audit GitHub Actions workflows", "zizmor ."
+  step "Security: Gitleaks audit", "gitleaks git --no-banner --redact --verbose --log-opts='--diff-merges=first-parent HEAD'"
   step "Style", "bin/rubocop"
   step "Tests: Unit", "bin/test-unit"
   Bundler.with_original_env do
