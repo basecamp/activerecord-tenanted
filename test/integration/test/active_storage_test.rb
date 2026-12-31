@@ -22,9 +22,9 @@ class TestActiveStorage < ActionDispatch::IntegrationTest
 
     attachment_path = ActiveStorage::Blob.service.path_for(note.image.key)
 
-    root_glob = "*/tmp/storage/#{ApplicationRecord.current_tenant}"
+    root_glob = "*/tmp/storage/#{ApplicationRecord.current_tenant}{,/worker-*}"
     blob_glob = "#{ApplicationRecord.current_tenant}/??/??/#{note.image.key.split("/").last}"
-    assert(File.fnmatch(File.join(root_glob, blob_glob), attachment_path),
+    assert(File.fnmatch(File.join(root_glob, blob_glob), attachment_path, File::FNM_EXTGLOB),
            "path #{attachment_path.inspect} does not match expected pattern")
   end
 end
