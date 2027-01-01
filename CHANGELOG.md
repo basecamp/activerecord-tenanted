@@ -2,6 +2,10 @@
 
 ## next / unreleased
 
+### Breaking change: TenantDoesNotExistError returns HTTP 421 instead of 404
+
+The `Tenanted` Railtie now configures Action Dispatch to return an HTTP 421 "Misdirected Request" when attempting to select a nonexistent tenant, rather than the previous HTTP 404 "Not Found".
+
 ## v0.9.0 / 2026-10-19
 
 ### Security

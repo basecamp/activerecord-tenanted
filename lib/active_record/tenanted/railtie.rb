@@ -152,7 +152,7 @@ module ActiveRecord
       end
 
       initializer "active_record_tenanted.action_dispatch", before: "action_dispatch.configure" do
-        config.action_dispatch.rescue_responses["ActiveRecord::Tenanted::TenantDoesNotExistError"] = :not_found
+        config.action_dispatch.rescue_responses["ActiveRecord::Tenanted::TenantDoesNotExistError"] = :misdirected_request
       end
 
       config.after_initialize do

@@ -486,7 +486,7 @@ TODO:
   - [x] rebuild `AR::Tenanted::TenantSelector` to take a proc
     - [x] make sure it sets the tenant and prohibits shard swapping
     - [x] or explicitly untenanted, we allow shard swapping
-    - [x] or else 404s if an unrecognized tenant
+    - [x] or else 421s if an unrecognized tenant
 
 - old `Tenant` singleton methods that need to be migrated to the AR model
   - [x] `.current_tenant`
